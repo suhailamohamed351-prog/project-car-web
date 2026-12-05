@@ -35,6 +35,20 @@ AUTOVEX is a full-stack dealership website built with React, Tailwind CSS, Node.
 
 To run either application separately, use `npm run dev --prefix server` or `npm run dev --prefix client`.
 
+## Deploying to Vercel
+
+Deploy the frontend and API as two Vercel projects from this repository:
+
+1. Import the repository in Vercel and set the project's **Root Directory** to `server`. Vercel detects the Express app in `src/server.js`.
+2. Set the API project's environment variables:
+   - `MONGO_URI`: a MongoDB Atlas connection string (not a localhost URL).
+   - `JWT_SECRET`: a long, unique secret.
+   - `CLIENT_URL`: the exact production origin of the frontend, such as `https://autovex.vercel.app`.
+3. Import the same repository again as a frontend project and set its **Root Directory** to `client`. Set `VITE_API_URL` to the API deployment URL ending in `/api`, for example `https://autovex-api.vercel.app/api`.
+4. Deploy the frontend. If its production URL was not known when configuring the API, update `CLIENT_URL` to that URL and redeploy the API.
+
+The frontend's `vercel.json` enables client-side routing on page refresh. Set environment variables in Vercel's project settings for Production and Preview as appropriate; never commit secrets or `.env` files.
+
 ## Features
 
 - Responsive home, about, services, collection, vehicle details, contact, authentication, booking and admin pages.
