@@ -13,7 +13,7 @@ export default function Navbar() {
     ["Services", "/services"],
     ["Contact", "/contact"]
   ];
-  const accountPath = user?.role === "admin" ? "/admin" : "/login";
+  const isAdmin = user?.role === "admin";
 
   function closeMenu() {
     setOpen(false);
@@ -32,7 +32,11 @@ export default function Navbar() {
           ))}
         </div>
         <div className="nav-actions">
-          <Link to={accountPath} className="nav-account">{user ? "My account" : "Sign in"}</Link>
+          {!user ? (
+            <Link to="/login" className="nav-account">Sign in</Link>
+          ) : isAdmin ? (
+            <Link to="/admin" className="nav-account">Admin dashboard</Link>
+          ) : null}
           {user ? (
             <button className="nav-cta" onClick={logout}>Log out</button>
           ) : (
@@ -63,7 +67,11 @@ export default function Navbar() {
               <NavLink onClick={closeMenu} to={path} key={path}>{label}</NavLink>
             ))}
             <Link to="/booking" className="mobile-booking" onClick={closeMenu}>Book a viewing</Link>
-            <Link to={accountPath} onClick={closeMenu}>{user ? "My account" : "Sign in"}</Link>
+            {!user ? (
+              <Link to="/login" onClick={closeMenu}>Sign in</Link>
+            ) : isAdmin ? (
+              <Link to="/admin" onClick={closeMenu}>Admin dashboard</Link>
+            ) : null}
             {!user && <Link to="/register" onClick={closeMenu}>Create an account</Link>}
             {user && <button onClick={() => { logout(); closeMenu(); }}>Log out</button>}
           </motion.div>
